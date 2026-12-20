@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voni1004-png/docgate-mcp",
+  "title": "DocGate",
+  "description": "Visual QA gate for AI-generated PPTX, DOCX, XLSX, PDF and HTML: defect coordinates and small defect crops.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/voni1004-png/docgate-mcp",
+  "repository": {
+    "url": "https://github.com/voni1004-png/docgate-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "docgate-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DOCGATE_ALLOWED_DIRS",
+          "description": "Optional allow-list of folders the server may read/write",
+          "isRequired": false
+        },
+        {
+          "name": "DOCGATE_OUTPUT_DIR",
+          "description": "Optional default output folder",
+          "isRequired": false
+        },
+        {
+          "name": "DOCGATE_API_KEY",
+          "description": "Optional key for the planned hosted cloud service",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "docgate": {
+      "command": "uvx",
+      "args": [
+        "docgate-mcp"
+      ],
+      "env": {
+        "DOCGATE_ALLOWED_DIRS": "/absolute/path/to/documents"
+      }
+    }
+  }
+}

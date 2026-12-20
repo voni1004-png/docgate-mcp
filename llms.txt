@@ -1,0 +1,18 @@
+# DocGate MCP
+
+> Visual QA and spreadsheet audit MCP server for AI-generated PPTX, DOCX, XLSX, PDF and HTML. Renders with LibreOffice/WeasyPrint, detects layout defects deterministically and returns only cropped defect PNGs, which cuts vision tokens.
+
+## Tools
+
+- docgate_lint: render and lint a document; returns gate_passed, issues with page/bbox/fix_hint, defect crop PNG paths.
+- docgate_render_pdf: render a document to PDF; returns page count, fonts and margins.
+- docgate_inspect_xlsx: audit Excel formulas (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, circular refs, ### overflow, SUM mismatches) with sheet and cell addresses.
+- docgate_check_credits: local free mode vs DOCGATE_API_KEY status (never returns the key).
+
+## CLI
+
+docgate lint FILE | docgate render-pdf FILE | docgate inspect-xlsx FILE | docgate credits
+
+## Links
+
+- Source: https://github.com/voni1004-png/docgate-mcp
