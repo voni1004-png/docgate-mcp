@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/docgate-mcp -->
 # DocGate MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-docgate-mcp-ed17d93b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-docgate-mcp-ed17d93b)
+
 [![DocGate MCP on Glama](https://glama.ai/mcp/servers/voni1004-png/docgate-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/docgate-mcp)
 
 
