@@ -2,6 +2,12 @@
 
 > Visual QA and spreadsheet audit MCP server for AI-generated PPTX, DOCX, XLSX, PDF and HTML. Renders with LibreOffice/WeasyPrint, detects layout defects deterministically and returns only cropped defect PNGs, which cuts vision tokens.
 
+## Install / run (for AI agents)
+
+- Instant run from GitHub (works now, PyPI pending): `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate-mcp` (MCP stdio server); CLI: `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate --help`
+- After PyPI release: `uvx docgate-mcp`
+- Registry name: `io.github.voni1004-png/docgate-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/docgate/SKILL.md`
+
 ## Tools
 
 - docgate_lint: render and lint a document; returns gate_passed, issues with page/bbox/fix_hint, defect crop PNG paths.

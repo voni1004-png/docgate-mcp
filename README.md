@@ -10,6 +10,33 @@
 - Runs locally and offline. No API key needed. Input files are never modified.
 - License: MIT
 
+## For AI Agents (Instant Run via GitHub)
+
+PyPI publication is pending, so run the server straight from GitHub (requires [`uv`](https://docs.astral.sh/uv/)):
+
+```bash
+# MCP server over stdio (works now, no PyPI needed)
+uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate-mcp
+
+# CLI
+uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate --help
+```
+
+MCP client config (Cursor / Claude Desktop / Claude Code):
+
+```json
+{
+  "mcpServers": {
+    "docgate": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/voni1004-png/docgate-mcp.git", "docgate-mcp"]
+    }
+  }
+}
+```
+
+After the PyPI release: `uvx docgate-mcp`. Machine-readable metadata: [`llms.txt`](llms.txt), [`server.json`](server.json) (registry name `io.github.voni1004-png/docgate-mcp`), [`smithery.yaml`](smithery.yaml), [`mcp.json`](mcp.json), Agent Skill [`skills/docgate/SKILL.md`](skills/docgate/SKILL.md).
+
 ## Why
 
 AI agents that generate slides, reports and spreadsheets cannot reliably see layout problems: text spilling out of a box, overlapping text, content cut off at the edge, blank slides, missing-font boxes, or Excel cells showing `#REF!` or `###`. Sending every page image to a vision model is expensive and still misses spreadsheet formula errors. DocGate does the check deterministically and returns only the defect crops plus a fix hint for each issue.

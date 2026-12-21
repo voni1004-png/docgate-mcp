@@ -3,6 +3,17 @@
     "docgate": {
       "command": "uvx",
       "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/docgate-mcp.git",
+        "docgate-mcp"
+      ],
+      "env": {
+        "DOCGATE_ALLOWED_DIRS": "/absolute/path/to/documents"
+      }
+    },
+    "docgate-pypi": {
+      "command": "uvx",
+      "args": [
         "docgate-mcp"
       ],
       "env": {

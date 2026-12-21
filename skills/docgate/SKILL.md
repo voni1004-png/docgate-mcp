@@ -3,6 +3,12 @@ name: docgate
 description: Visually QA AI-generated PPTX, DOCX, XLSX, PDF and HTML files with real rendering engines; get a pass/fail gate, defect coordinates and small defect crops instead of full-page screenshots.
 ---
 
+## Install / run
+
+- MCP server (stdio), instant from GitHub: `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate --help`
+- After PyPI release: `uvx docgate-mcp`
+
 # DocGate
 
 Use DocGate before delivering a generated or edited document.

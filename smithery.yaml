@@ -1,5 +1,5 @@
 # Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
-# DocGate MCP - local stdio server. Runs via uvx once published on PyPI.
+# DocGate MCP - local stdio server. Runs via uvx directly from GitHub (PyPI pending).
 # Requires LibreOffice (soffice) for PPTX/DOCX/XLSX. No API key needed.
 
 startCommand:
@@ -23,6 +23,6 @@ startCommand:
       if (config.allowedDirs) env.DOCGATE_ALLOWED_DIRS = config.allowedDirs;
       if (config.outputDir) env.DOCGATE_OUTPUT_DIR = config.outputDir;
       if (config.sofficePath) env.DOCGATE_SOFFICE = config.sofficePath;
-      return { command: 'uvx', args: ['docgate-mcp'], env };
+      return { command: 'uvx', args: ['--from', 'git+https://github.com/voni1004-png/docgate-mcp.git', 'docgate-mcp'], env };
     }
   exampleConfig: {}
