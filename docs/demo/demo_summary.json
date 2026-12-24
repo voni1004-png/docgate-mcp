@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "before": {
+    "file": "quarterly_review_synthetic.pptx",
+    "gate_passed": false,
+    "summary": {
+      "pages": 4,
+      "errors": 3,
+      "warnings": 1,
+      "by_code": {
+        "text_overlap": 2,
+        "blank_page": 1,
+        "edge_clipping": 1
+      }
+    },
+    "crops": 3,
+    "vision_token_estimate": {
+      "method": "85 + 170 * ceil(w/512) * ceil(h/512) per image at 110 DPI",
+      "full_pages_tokens": 4420,
+      "full_pages_png_bytes": 98207,
+      "defect_crops_tokens": 765,
+      "defect_crops_png_bytes": 18366,
+      "estimated_tokens_saved_pct": 82.7
+    }
+  },
+  "after": {
+    "file": "quarterly_review_synthetic_fixed.pptx",
+    "gate_passed": true,
+    "summary": {
+      "pages": 4,
+      "errors": 0,
+      "warnings": 0,
+      "by_code": {}
+    },
+    "crops": 0
+  }
+}

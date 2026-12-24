@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "docgate-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server and CLI that visually QA-checks AI-generated PPTX, DOCX, XLSX, PDF and HTML with real rendering engines, returning pass/fail gates, defect coordinates and small defect crops that cut vision tokens."
 readme = "README.md"
 license = "MIT"

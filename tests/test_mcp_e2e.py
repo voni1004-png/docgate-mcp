@@ -59,7 +59,7 @@ async def _run() -> dict:
         async with stdio_client(params) as (read, write):
             async with ClientSession(read, write) as s:
                 init = await s.initialize()
-                assert init.serverInfo.version == "0.1.0", init.serverInfo
+                assert init.serverInfo.version == __import__("docgate_mcp").__version__, init.serverInfo
                 report["server"] = f"{init.serverInfo.name} {init.serverInfo.version}"
                 tools = (await s.list_tools()).tools
                 names = {t.name for t in tools}

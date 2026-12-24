@@ -1,0 +1,146 @@
+{
+  "gate_passed": false,
+  "score": 51,
+  "summary": {
+    "pages": 4,
+    "errors": 3,
+    "warnings": 1,
+    "by_code": {
+      "text_overlap": 2,
+      "blank_page": 1,
+      "edge_clipping": 1
+    }
+  },
+  "issues": [
+    {
+      "code": "text_overlap",
+      "page": 2,
+      "bbox": [
+        64.7,
+        167.7,
+        284.5,
+        194.5
+      ],
+      "text": "customers in Q4",
+      "other_text": "Customer satisfaction: 91%",
+      "detail": "Two text runs overlap each other.",
+      "severity": "error",
+      "fix_hint": "Separate the overlapping text: move one box, reduce font size, or shorten the text so lines no longer collide.",
+      "id": "D001",
+      "crop_path": "docs/demo/crops/8d4445fa_quarterly_review_synthetic_p002_01_text_overlap.png"
+    },
+    {
+      "code": "text_overlap",
+      "page": 2,
+      "bbox": [
+        64.7,
+        306.9,
+        314.9,
+        338.5
+      ],
+      "text": "Next step: approve budget",
+      "other_text": "Owner: finance team",
+      "detail": "Two text runs overlap each other.",
+      "severity": "error",
+      "fix_hint": "Separate the overlapping text: move one box, reduce font size, or shorten the text so lines no longer collide.",
+      "id": "D002",
+      "crop_path": "docs/demo/crops/8d4445fa_quarterly_review_synthetic_p002_02_text_overlap.png"
+    },
+    {
+      "code": "blank_page",
+      "page": 3,
+      "bbox": [
+        0,
+        0,
+        960.0,
+        540.0
+      ],
+      "detail": "Page/slide has no text and no visible content.",
+      "severity": "warning",
+      "fix_hint": "Remove the empty page/slide or the extra page break, unless it is intentional (then ignore this warning).",
+      "id": "D003",
+      "note": "Whole page is blank; no crop generated."
+    },
+    {
+      "code": "edge_clipping",
+      "page": 2,
+      "source": "pptx_xml",
+      "bbox": [
+        806.4,
+        417.6,
+        960.0,
+        460.8
+      ],
+      "sides": [
+        "right"
+      ],
+      "text": "Internal draft - do not share",
+      "detail": "Text box extends beyond the slide (right); text may be cut off.",
+      "severity": "error",
+      "fix_hint": "Move or resize the element so all of its text sits inside the page; if text was cut off, shorten it or enlarge its box.",
+      "id": "D004",
+      "crop_path": "docs/demo/crops/8d4445fa_quarterly_review_synthetic_p002_03_edge_clipping.png"
+    }
+  ],
+  "defect_crops": [
+    {
+      "path": "docs/demo/crops/8d4445fa_quarterly_review_synthetic_p002_01_text_overlap.png",
+      "page": 2,
+      "codes": [
+        "text_overlap"
+      ],
+      "bbox_pt": [
+        50.7,
+        153.7,
+        298.5,
+        208.5
+      ],
+      "width_px": 380,
+      "height_px": 85,
+      "bytes": 9020,
+      "estimated_vision_tokens": 255
+    },
+    {
+      "path": "docs/demo/crops/8d4445fa_quarterly_review_synthetic_p002_02_text_overlap.png",
+      "page": 2,
+      "codes": [
+        "text_overlap"
+      ],
+      "bbox_pt": [
+        50.7,
+        292.9,
+        328.9,
+        352.5
+      ],
+      "width_px": 426,
+      "height_px": 92,
+      "bytes": 6484,
+      "estimated_vision_tokens": 255
+    },
+    {
+      "path": "docs/demo/crops/8d4445fa_quarterly_review_synthetic_p002_03_edge_clipping.png",
+      "page": 2,
+      "codes": [
+        "edge_clipping"
+      ],
+      "bbox_pt": [
+        792.4,
+        403.6,
+        960.0,
+        474.8
+      ],
+      "width_px": 257,
+      "height_px": 110,
+      "bytes": 2862,
+      "estimated_vision_tokens": 255
+    }
+  ],
+  "vision_token_estimate": {
+    "method": "85 + 170 * ceil(w/512) * ceil(h/512) per image at 110 DPI",
+    "full_pages_tokens": 4420,
+    "full_pages_png_bytes": 98207,
+    "defect_crops_tokens": 765,
+    "defect_crops_png_bytes": 18366,
+    "estimated_tokens_saved_pct": 82.7
+  }
+}

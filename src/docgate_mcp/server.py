@@ -88,7 +88,7 @@ def do_check_credits() -> dict:
                                   "growth": "$79/month for 2,000 documents", "payg": "$0.05/document"},
         "limits": {"max_file_mb": engine.MAX_FILE_BYTES // (1024 * 1024), "max_pages": engine.MAX_PAGES},
         "allowed_dirs_enforced": engine.allowed_roots() is not None,
-        "message": ("DOCGATE_API_KEY is configured, but the hosted cloud service is not connected in v0.1.0; "
+        "message": ("DOCGATE_API_KEY is configured, but the hosted cloud service is not connected in this version; "
                     "all tools still run locally for free. The key itself is never returned." if key else
                     "Running in free local mode: lint, PDF rendering and Excel audit are unlimited and offline. "
                     "DOCGATE_API_KEY is only for the planned hosted cloud service."),
@@ -112,7 +112,7 @@ def docgate_lint(
                                                   ge=0, le=144)] = None,
     check_contrast: Annotated[bool, Field(description="Also warn about very low text/background contrast. Default true.")] = True,
 ) -> dict:
-    """Visually QA a local PPTX, DOCX, PDF, HTML or XLSX file by rendering it with a real engine (LibreOffice / WeasyPrint) and checking layout. Detects text cut off at page edges (edge_clipping), overlapping text (text_overlap), blank pages/slides (blank_page), missing-font/tofu glyphs (missing_font), low contrast, For XLSX formula, ###, circular-reference or SUM checks use docgate_inspect_xlsx instead; use docgate_lint on XLSX only when the printed page layout matters. Returns gate_passed (true when there are no errors), issues with page + bbox coordinates in points and a fix_hint, and small defect crop PNG paths so you can inspect only the broken areas instead of full-page screenshots (typically 65-90% fewer vision tokens). Call after generating or editing a document and before delivering it; fix errors and re-run. Never modifies the input. Free and local."""
+    """Visually QA a local PPTX, DOCX, PDF, HTML or XLSX file by rendering it with a real engine (LibreOffice / WeasyPrint) and checking layout. Detects text cut off at page edges (edge_clipping), overlapping text (text_overlap), blank pages/slides (blank_page), missing-font/tofu glyphs (missing_font), low contrast. For XLSX formula, ###, circular-reference or SUM checks use docgate_inspect_xlsx instead; use docgate_lint on XLSX only when the printed page layout matters. Returns gate_passed (true when there are no errors), issues with page + bbox coordinates in points and a fix_hint, and small defect crop PNG paths so you can inspect only the broken areas instead of full-page screenshots (typically 65-90% fewer vision tokens). Call after generating or editing a document and before delivering it; fix errors and re-run. Never modifies the input. Free and local."""
     return do_lint(file_path, output_dir, max_crops, safe_margin_pt, check_contrast)
 
 

@@ -3,7 +3,7 @@
   "name": "io.github.voni1004-png/docgate-mcp",
   "title": "DocGate",
   "description": "Visual QA gate for AI-generated PPTX, DOCX, XLSX, PDF and HTML: defect coordinates and small defect crops.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://github.com/voni1004-png/docgate-mcp",
   "repository": {
     "url": "https://github.com/voni1004-png/docgate-mcp",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "docgate-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -35,6 +35,11 @@
           "description": "Optional key for the planned hosted cloud service",
           "isRequired": false,
           "isSecret": true
+        },
+        {
+          "name": "DOCGATE_SOFFICE",
+          "description": "Optional path to the LibreOffice soffice executable if it is not on PATH",
+          "isRequired": false
         }
       ]
     }

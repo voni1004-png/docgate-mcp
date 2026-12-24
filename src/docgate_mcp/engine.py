@@ -1,7 +1,7 @@
 """DocGate deterministic document lint engine.
 
 Pipeline: input guard -> real-engine PDF rendering (LibreOffice headless for PPTX/DOCX/XLSX,
-Chrome/Chromium headless for HTML, native for PDF) -> PyMuPDF text-line bbox analysis +
+WeasyPrint for HTML (fallbacks: LibreOffice, Chrome), native for PDF) -> PyMuPDF text-line bbox analysis +
 pixel checks -> defect crops (small PNGs around defects only) -> JSON gate.
 
 The engine never modifies the input file.
@@ -47,6 +47,7 @@ RENDER_TIMEOUT = int(os.environ.get("DOCGATE_RENDER_TIMEOUT", "120"))
 MAX_CELLS = 200_000
 
 RENDER_DPI = 110
+FAINT_INK_DIFF = 12  # gray levels; used only when a text region has no strong ink
 CROP_PAD_PT = 14
 CROP_MAX_SIDE = 1024
 CROP_MIN_SIDE = 96
@@ -962,6 +963,14 @@ def _ink_mask(page: pymupdf.Page, dpi: int = RENDER_DPI):
     return arr, dpi / 72.0
 
 
+def _contrast_ratio(bg: float, fg: float) -> float:
+    def lum(g):
+        c = g / 255.0
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    l1, l2 = lum(bg), lum(fg)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
 def _region_stats(arr, scale: float, box) -> dict:
     h, w = arr.shape
     x0 = max(0, int(math.floor(box[0] * scale))); y0 = max(0, int(math.floor(box[1] * scale)))
@@ -973,17 +982,41 @@ def _region_stats(arr, scale: float, box) -> dict:
     # background = modal (median) gray; ink = pixels far from background
     bg = float(np.median(reg))
     diff = np.abs(reg.astype(np.int16) - int(bg))
-    ink = float((diff > 60).mean())
-    inkpx = reg[diff > 60]
-    contrast = None
-    if inkpx.size > 5:
-        fg = float(np.median(inkpx))
-        def lum(g):
-            c = g / 255.0
-            return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
-        l1, l2 = lum(bg), lum(fg)
-        contrast = (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
-    return {"ink": ink, "contrast": contrast, "pixels": int(reg.size), "bg": bg}
+    strong = diff > 60
+    spread = int(reg.max()) - int(reg.min()) if reg.size else 0
+    faint = int(strong.sum()) <= 5
+    if not faint:
+        ink_mask = strong
+        ink = float(ink_mask.mean())
+        inkpx = reg[ink_mask]
+        contrast = None
+        if inkpx.size > 5:
+            fg = float(np.median(inkpx))
+            contrast = _contrast_ratio(bg, fg)
+        return {"ink": ink, "contrast": contrast, "pixels": int(reg.size), "bg": bg, "spread": spread,
+                "faint": False}
+    # No strong ink: either faint/invisible text, or no text ink at all. The median of faint ink is pulled
+    # towards the background by anti-aliased edge pixels (small text), which underestimates contrast, so use
+    # the 5th/95th percentile on the side farther from the background as the foreground estimate.
+    ink_mask = diff > FAINT_INK_DIFF
+    ink = float(ink_mask.mean())
+    faint_px = reg[ink_mask]
+    if faint_px.size > 0:
+        # Sparse glyphs (e.g. 7 pt '...', widely spaced letters) cover less than 5% of their box, so the
+        # percentiles of the whole region fall on the background. Estimate the foreground from the faint
+        # ink pixels themselves, using the side farther from the background and a high quantile so that
+        # anti-aliased edge pixels do not pull it towards the background.
+        darker = faint_px[faint_px < bg]
+        lighter = faint_px[faint_px > bg]
+        if darker.size >= lighter.size:
+            fg = float(np.percentile(darker, 15)) if darker.size else bg
+        else:
+            fg = float(np.percentile(lighter, 85)) if lighter.size else bg
+    else:
+        fg = bg  # flat region: text colour equals its background
+    contrast = _contrast_ratio(bg, fg)
+    return {"ink": ink, "contrast": contrast, "pixels": int(reg.size), "bg": bg, "spread": spread,
+            "faint": True}
 
 
 # --------------------------------------------------------------------------- source-level checks
@@ -1224,9 +1257,18 @@ def _analyze_page(page: pymupdf.Page, pno: int, fmt: str, opts: dict, arr_cache:
             if len(l["text"].strip()) < 2 or l["alpha"] < 40:
                 continue
             st = _region_stats(arr, scale, l["gb"])
-            if st["contrast"] is not None and st["ink"] > 0.02 and st["contrast"] < 1.8:
+            contrast = st["contrast"]
+            # Text whose colour equals its background leaves a flat region (no ink at all): contrast 1:1.
+            if st.get("faint"):
+                # Faint path: the percentile estimate already covers invisible text (contrast ~1.0).
+                # Require enough pixels and reasonably opaque text so tiny specks and faded
+                # watermark-style text (alpha < 200) are not flagged.
+                flag = contrast is not None and st["pixels"] > 5 and l["alpha"] >= 200 and contrast < 1.8
+            else:
+                flag = contrast is not None and st["ink"] > 0.02 and contrast < 1.8
+            if flag:
                 issues.append({"code": "low_contrast", "page": pno, "bbox": _bbox_list(l["gb"]), "text": l["text"][:60],
-                               "contrast": _r(st["contrast"], 2), "detail": "Text contrast against its background is very low."})
+                               "contrast": _r(contrast, 2), "detail": "Text contrast against its background is very low."})
 
     summary = {"page": pno, "width_pt": _r(W), "height_pt": _r(H), "text_lines": len(lines), "text_chars": text_chars,
                "content_pixel_ratio": _r(content_ratio, 4)}

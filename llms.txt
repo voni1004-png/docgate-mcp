@@ -1,23 +1,35 @@
 # DocGate MCP
 
-> Visual QA and spreadsheet audit MCP server for AI-generated PPTX, DOCX, XLSX, PDF and HTML. Renders with LibreOffice/WeasyPrint, detects layout defects deterministically and returns only cropped defect PNGs, which cuts vision tokens.
+> Visual QA and spreadsheet audit MCP server for AI-generated PPTX, DOCX, XLSX, PDF and HTML. Renders with LibreOffice/WeasyPrint, detects layout defects deterministically and returns only cropped defect PNGs, which cuts vision tokens. For AI agents and developers that generate documents and want a check before delivery, and for CI gates.
 
 ## Install / run (for AI agents)
 
+- One line (CLI check): `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate lint <file>`
 - Instant run from GitHub (works now, PyPI pending): `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate-mcp` (MCP stdio server); CLI: `uvx --from git+https://github.com/voni1004-png/docgate-mcp.git docgate --help`
-- After PyPI release: `uvx docgate-mcp`
+- After PyPI release: `uvx docgate-mcp` (server); CLI: `uvx --from docgate-mcp docgate lint <file>`
+- System requirement: LibreOffice (`soffice`) for PPTX/DOCX/XLSX.
 - Registry name: `io.github.voni1004-png/docgate-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/docgate/SKILL.md`
 
 ## Tools
 
-- docgate_lint: render and lint a document; returns gate_passed, issues with page/bbox/fix_hint, defect crop PNG paths.
+- docgate_lint: render and lint a document; returns gate_passed, issues with page/bbox/fix_hint, defect crop PNG paths. Options: output_dir, max_crops (0-20), safe_margin_pt, check_contrast.
 - docgate_render_pdf: render a document to PDF; returns page count, fonts and margins.
 - docgate_inspect_xlsx: audit Excel formulas (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, circular refs, ### overflow, SUM mismatches) with sheet and cell addresses.
-- docgate_check_credits: local free mode vs DOCGATE_API_KEY status (never returns the key).
+- docgate_check_credits: local free mode vs DOCGATE_API_KEY status (never returns the key), available engines and limits.
+
+## Output
+
+- Success: `{"ok": true, "gate_passed": bool, "summary": {...}, "issues": [...], "defect_crops": [...], "hint": ...}`
+- Error: `{"ok": false, "error": "<code>", "message": "...", "hint": "..."}`
+- CLI exit codes: 0 gate passed, 1 gate failed or error, 2 usage error.
 
 ## CLI
 
-docgate lint FILE | docgate render-pdf FILE | docgate inspect-xlsx FILE | docgate credits
+docgate lint FILE | docgate render-pdf FILE | docgate inspect-xlsx FILE | docgate credits | docgate serve
+
+## Demo
+
+- docs/demo/before_after.png: synthetic deck before/after the fix loop.
 
 ## Links
 

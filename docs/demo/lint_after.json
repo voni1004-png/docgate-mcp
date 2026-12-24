@@ -1,0 +1,13 @@
+{
+  "gate_passed": true,
+  "score": 100,
+  "summary": {
+    "pages": 4,
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "issues": [],
+  "defect_crops": [],
+  "vision_token_estimate": null
+}
